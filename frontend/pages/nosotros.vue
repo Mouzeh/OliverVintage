@@ -348,12 +348,6 @@ const datos = [
     href: null,
     icon: `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
   },
-  {
-    label: 'Instagram',
-    val: '@olivervintage.cl',
-    href: 'https://instagram.com/olivervintage.cl',
-    icon: `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>`
-  },
 ]
 
 // ✅ CORREGIDO: canonical y og:url con www

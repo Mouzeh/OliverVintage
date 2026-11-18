@@ -12,9 +12,7 @@
         <a
           v-for="(item, i) in banners"
           :key="i"
-          :href="instagramUrl"
-          target="_blank"
-          rel="noopener noreferrer"
+          :href="catalogUrl"
           class="slide"
           @mouseenter="pauseAuto"
           @mouseleave="resumeAuto"
@@ -43,7 +41,7 @@
             <h3 class="slide-title">{{ item.label }}</h3>
             <p class="slide-meta">
               <span class="meta-dot" />
-              Ver en Instagram
+              Visítanos en tienda
               <span class="meta-dot" />
             </p>
           </div>
@@ -98,7 +96,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 
-const instagramUrl = 'https://www.instagram.com/olivervintagecl/'
+const catalogUrl = '/contacto'
 const wrapperRef = ref<HTMLElement | null>(null)
 
 const banners = [
