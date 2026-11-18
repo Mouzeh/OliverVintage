@@ -35,7 +35,6 @@ useHead({
         name: 'Oliver Vintage',
         description: 'Tienda de moda circular y ropa americana en Villarrica, Chile.',
         url: 'https://www.olivervintage.cl',
-        telephone: '+56920306235',
         email: 'olivervintagecl@gmail.com',
         address: {
           '@type': 'PostalAddress',
