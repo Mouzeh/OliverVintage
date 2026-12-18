@@ -19,7 +19,7 @@
         >
           <NuxtImg
             :src="item.image"
-            :alt="item.label"
+            :alt="`${item.label} en Oliver Vintage, Villarrica`"
             class="slide-img"
             format="webp"
             quality="80"

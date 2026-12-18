@@ -80,14 +80,14 @@
 
         <!-- Botones de acción -->
         <div class="visit-actions scroll-reveal delay-2" :class="{ visible: inView }">
-          <NuxtLink to="/catalogo" class="btn-primary">
-            <span>Explorar Catálogo</span>
+          <NuxtLink to="/contacto" class="btn-primary">
+            <span>Nos vemos en la tienda &lt;3</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M3 8h10M9 4l4 4-4 4"/>
             </svg>
           </NuxtLink>
-          <NuxtLink to="/contacto" class="btn-secondary">
-            Contactar
+          <NuxtLink to="/nosotros" class="btn-secondary">
+            Conócenos
           </NuxtLink>
         </div>
       </div>
@@ -105,7 +105,7 @@
             <a href="https://www.google.com/maps/place/Oliver+Vintage/@-39.2837022,-72.2277588,21z" target="_blank" rel="noopener noreferrer" class="map-img-link">
               <NuxtImg 
   src="/images/Modelos/OLIVADIRECCIÓN.png" 
-  alt="Ubicación Oliver Vintage" 
+  alt="Mapa de Oliver Vintage en Pedro Montt 635, Villarrica" 
   class="map-static-img"
   preset="product"
   loading="lazy"

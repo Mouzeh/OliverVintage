@@ -6,7 +6,7 @@
       <div class="ct-hero__img-wrap">
        <NuxtImg
         src="/images/hero.png"
-        alt="Oliver Vintage — Local"
+        alt="Vitrina de Oliver Vintage en Pedro Montt 635, Villarrica"
         class="ct-hero__img"
         preset="hero"
         loading="eager"
@@ -15,10 +15,10 @@
         <div class="ct-hero__overlay" />
       </div>
       <div class="ct-hero__content">
-        <span class="ct-label">Estamos aquí para ti</span>
+        <span class="ct-label">Visítanos</span>
         <h1 class="ct-hero__title">
-          Hablemos<br>
-          <em>de moda.</em>
+          Nos vemos<br>
+          <em>en la tienda &lt;3</em>
         </h1>
         <div class="ct-hero__rule">
           <span /><em>✦</em><span />
@@ -26,7 +26,7 @@
         <p class="ct-hero__sub">Ropa americana &amp; piezas vintage · Villarrica, Chile</p>
       </div>
       <div class="ct-hero__scroll">
-        <span>Escríbenos</span>
+        <span>Cómo llegar</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M12 5v14M5 12l7 7 7-7"/>
         </svg>
@@ -37,38 +37,21 @@
     <section class="ct-body" ref="bodyRef">
       <div class="ct-body__grid">
 
-        <!-- ── IZQUIERDA: info + dirección ── -->
+        <!-- ── IZQUIERDA: título ── -->
         <div class="ct-info" :class="{ visible: bodyVisible }">
 
           <div class="ct-info__block">
-            <span class="ct-label">Contáctanos</span>
+            <span class="ct-label">Pedro Montt 635</span>
             <h2 class="ct-info__title">
-              Cada consulta<br>
-              <em>merece respuesta.</em>
+              Ven a vernos<br>
+              <em>en Villarrica.</em>
             </h2>
-            <p class="ct-info__desc">
-              ¿Dudas sobre una prenda, tallas, envíos o simplemente quieres saber si llegó algo nuevo?
-              Escríbenos y te respondemos a la brevedad.
-            </p>
           </div>
 
-          <!-- Datos de contacto -->
-          <div class="ct-data">
-            <div
-              class="ct-data__item"
-              v-for="(d, i) in datos"
-              :key="i"
-              :class="{ visible: bodyVisible }"
-              :style="{ transitionDelay: `${0.3 + i * 0.12}s` }"
-            >
-              <div class="ct-data__icon" v-html="d.icon" />
-              <div>
-                <span class="ct-data__label">{{ d.label }}</span>
-                <a v-if="d.href" :href="d.href" target="_blank" rel="noopener" class="ct-data__val ct-data__val--link">{{ d.val }}</a>
-                <span v-else class="ct-data__val">{{ d.val }}</span>
-              </div>
-            </div>
-          </div>
+        </div>
+
+        <!-- ── DERECHA: dirección y horario ── -->
+        <div>
 
           <!-- Card dirección estilo polaroid -->
           <div class="ct-map-card" :class="{ visible: bodyVisible }">
@@ -114,111 +97,17 @@
 
         </div>
 
-        <!-- ── DERECHA: formulario ── -->
-        <div class="ct-form-wrap" :class="{ visible: bodyVisible }">
-
-          <div class="ct-form-card">
-            <div class="ct-form-card__tape ct-form-card__tape--left" />
-            <div class="ct-form-card__tape ct-form-card__tape--right" />
-
-            <span class="ct-form-card__eyebrow">Formulario de contacto</span>
-            <h3 class="ct-form-card__title">Déjanos tu mensaje</h3>
-
-            <!-- Estados -->
-            <div v-if="formState === 'success'" class="ct-success">
-              <div class="ct-success__icon">
-                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-              </div>
-              <h4>¡Mensaje enviado!</h4>
-              <p>Te responderemos pronto a <strong>{{ form.email }}</strong></p>
-              <button class="ct-btn ct-btn--outline" @click="resetForm">Enviar otro mensaje</button>
-            </div>
-
-            <div v-else-if="formState === 'error'" class="ct-error">
-              <p>Hubo un problema al enviar. Intenta de nuevo o escríbenos directamente a <strong>olivervintagecl@gmail.com</strong></p>
-              <button class="ct-btn ct-btn--outline" @click="formState = 'idle'">Intentar de nuevo</button>
-            </div>
-
-            <form v-else @submit.prevent="submitForm" class="ct-form" novalidate>
-
-              <div class="ct-field" :class="{ 'ct-field--error': errors.nombre }">
-                <label class="ct-field__label">Nombre completo</label>
-                <input
-                  v-model="form.nombre"
-                  type="text"
-                  class="ct-field__input"
-                  placeholder="Tu nombre"
-                  @blur="validate('nombre')"
-                />
-                <span v-if="errors.nombre" class="ct-field__err">{{ errors.nombre }}</span>
-              </div>
-
-              <div class="ct-field" :class="{ 'ct-field--error': errors.email }">
-                <label class="ct-field__label">Correo electrónico</label>
-                <input
-                  v-model="form.email"
-                  type="email"
-                  class="ct-field__input"
-                  placeholder="tu@correo.com"
-                  @blur="validate('email')"
-                />
-                <span v-if="errors.email" class="ct-field__err">{{ errors.email }}</span>
-              </div>
-
-              <div class="ct-field">
-                <label class="ct-field__label">Asunto <span class="ct-optional">(opcional)</span></label>
-                <input
-                  v-model="form.asunto"
-                  type="text"
-                  class="ct-field__input"
-                  placeholder="¿En qué te podemos ayudar?"
-                />
-              </div>
-
-              <div class="ct-field" :class="{ 'ct-field--error': errors.mensaje }">
-                <label class="ct-field__label">Mensaje</label>
-                <textarea
-                  v-model="form.mensaje"
-                  class="ct-field__textarea"
-                  rows="5"
-                  placeholder="Cuéntanos tu consulta..."
-                  @blur="validate('mensaje')"
-                />
-                <span v-if="errors.mensaje" class="ct-field__err">{{ errors.mensaje }}</span>
-              </div>
-
-              <button
-                type="submit"
-                class="ct-btn"
-                :class="{ 'ct-btn--loading': formState === 'sending' }"
-                :disabled="formState === 'sending'"
-              >
-                <span v-if="formState !== 'sending'">
-                  Enviar mensaje
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M2 7h10M8 3l4 4-4 4"/>
-                  </svg>
-                </span>
-                <span v-else class="ct-spinner" />
-              </button>
-
-            </form>
-          </div>
-
-        </div>
       </div>
     </section>
 
     <!-- ░░ FOOTER ░░ -->
-    <HomeHomeFooter />
+    <HomeFooter />
 
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 
 // ── Animaciones por scroll ──────────────────────────────
 const heroRef    = ref<HTMLElement | null>(null)
@@ -245,98 +134,16 @@ onUnmounted(() => {
   obsBody?.disconnect()
 })
 
-// ── Datos de contacto ──────────────────────────────────
-const datos = [
-  {
-    label: 'Correo electrónico',
-    val: 'olivervintagecl@gmail.com',
-    href: 'mailto:olivervintagecl@gmail.com',
-    icon: `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`
-  },
-  {
-    label: 'Dirección',
-    val: 'Pedro Montt 635, Villarrica',
-    href: 'https://www.google.com/maps/place/Oliver+Vintage/@-39.2837022,-72.2277588,21z',
-    icon: `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>`
-  },
-]
-
-// ── Formulario ─────────────────────────────────────────
-const form = reactive({ nombre: '', email: '', asunto: '', mensaje: '' })
-const errors = reactive({ nombre: '', email: '', mensaje: '' })
-const formState = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
-const lastSent = ref(0)
-
-function validate(field: 'nombre' | 'email' | 'mensaje') {
-  if (field === 'nombre')  errors.nombre  = form.nombre.trim()  ? '' : 'El nombre es obligatorio'
-  if (field === 'email')   errors.email   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) ? '' : 'Ingresa un correo válido'
-  if (field === 'mensaje') errors.mensaje = form.mensaje.trim() ? '' : 'El mensaje no puede estar vacío'
-}
-
-function validateAll() {
-  validate('nombre'); validate('email'); validate('mensaje')
-  return !errors.nombre && !errors.email && !errors.mensaje
-}
-
-function resetForm() {
-  form.nombre = ''; form.email = ''; form.asunto = ''; form.mensaje = ''
-  errors.nombre = ''; errors.email = ''; errors.mensaje = ''
-  formState.value = 'idle'
-}
-
-async function submitForm() {
-  const now = Date.now()
-  if (now - lastSent.value < 30000) {
-    alert('Por favor espera unos segundos antes de enviar otro mensaje.')
-    return
-  }
-
-  if (!validateAll()) return
-  formState.value = 'sending'
-  lastSent.value = now
-
-  try {
-    const SERVICE_ID  = 'service_dd9bao8'
-    const TEMPLATE_ID = 'template_lo608of'
-    const PUBLIC_KEY  = 'iJY_fRXMdVindDMgz'
-
-    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        service_id:  SERVICE_ID,
-        template_id: TEMPLATE_ID,
-        user_id:     PUBLIC_KEY,
-        template_params: {
-          from_name:    form.nombre,
-          from_email:   form.email,
-          subject:      form.asunto || 'Consulta desde el sitio web',
-          message:      form.mensaje,
-          to_email:     'olivervintagecl@gmail.com',
-        }
-      })
-    })
-
-    if (res.ok) {
-      formState.value = 'success'
-    } else {
-      formState.value = 'error'
-    }
-  } catch {
-    formState.value = 'error'
-  }
-}
-
 // ✅ CORREGIDO: canonical y og:url agregados con www
 useHead({
-  title: 'Contacto — Oliver Vintage | Villarrica, Chile',
+  title: 'Cómo llegar a Oliver Vintage | Pedro Montt 635, Villarrica',
   meta: [
     {
       name: 'description',
-      content: 'Contáctanos. Ropa americana y vintage en Villarrica, Chile. Escríbenos por WhatsApp, correo o visítanos en Pedro Montt 635.'
+      content: 'Nos vemos en la tienda. Dirección, horario y mapa de Oliver Vintage, ropa americana y vintage en Pedro Montt 635, Villarrica.'
     },
-    { property: 'og:title', content: 'Contacto — Oliver Vintage' },
-    { property: 'og:description', content: 'Contáctanos. Ropa americana y vintage en Villarrica, Chile.' },
+    { property: 'og:title', content: 'Nos vemos en la tienda — Oliver Vintage' },
+    { property: 'og:description', content: 'Ropa americana y vintage en Pedro Montt 635, Villarrica.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://www.olivervintage.cl/contacto' },
     { name: 'robots', content: 'index, follow' },
@@ -521,60 +328,6 @@ useHead({
 }
 .ct-info__title em { font-style: italic; font-weight: 300; color: var(--terra); }
 
-.ct-info__desc {
-  font-size: 0.85rem;
-  line-height: 1.85;
-  color: var(--ink-dim);
-  margin: 0 0 2.5rem;
-  max-width: 380px;
-}
-
-.ct-data { display: flex; flex-direction: column; gap: 0; margin-bottom: 2.5rem; }
-
-.ct-data__item {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid rgba(45,58,43,0.07);
-  opacity: 0;
-  transform: translateX(-16px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1);
-}
-.ct-data__item:first-child { border-top: 1px solid rgba(45,58,43,0.07); }
-.ct-data__item.visible { opacity: 1; transform: translateX(0); }
-
-.ct-data__icon {
-  width: 38px; height: 38px;
-  border-radius: 0.6rem;
-  background: var(--terra-s);
-  border: 1px solid rgba(192,110,82,0.15);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--terra);
-  flex-shrink: 0;
-}
-
-.ct-data__label {
-  display: block;
-  font-size: 0.6rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(45,58,43,0.4);
-  margin-bottom: 0.2rem;
-}
-
-.ct-data__val {
-  font-size: 0.84rem;
-  color: var(--ink);
-  font-weight: 500;
-}
-.ct-data__val--link {
-  text-decoration: none;
-  color: var(--ink);
-  transition: color 0.2s ease;
-}
-.ct-data__val--link:hover { color: var(--terra); }
-
 .ct-map-card {
   position: relative;
   background: var(--postit);
@@ -664,215 +417,25 @@ useHead({
   gap: 0.75rem;
 }
 
-.ct-form-wrap {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 1s ease 0.3s, transform 1s cubic-bezier(0.22,1,0.36,1) 0.3s;
-}
-.ct-form-wrap.visible { opacity: 1; transform: translateX(0); }
-
-.ct-form-card {
-  position: relative;
-  background: var(--paper);
-  padding: 2.5rem 2.2rem 2.8rem;
-  border-radius: 4px;
-  box-shadow:
-    0 2px 4px rgba(0,0,0,0.04),
-    0 20px 44px -8px var(--shadow),
-    inset 0 1px 0 rgba(255,255,255,0.9);
-  border: 1px solid rgba(45,58,43,0.06);
-  transform: rotate(-0.6deg);
-  transition: transform 0.4s cubic-bezier(0.34,1.3,0.64,1);
-}
-.ct-form-card:focus-within { transform: rotate(0deg); }
-
-.ct-form-card__tape {
-  position: absolute;
-  top: -10px;
-  width: 44px; height: 16px;
-  background: rgba(255,228,130,0.75);
-  border-radius: 1px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
-}
-.ct-form-card__tape--left  { left: 22%; transform: rotate(-1.5deg); }
-.ct-form-card__tape--right { right: 22%; transform: rotate(1.5deg); }
-
-.ct-form-card__eyebrow {
-  display: block;
-  font-size: 0.58rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(45,58,43,0.32);
-  margin-bottom: 0.6rem;
-}
-
-.ct-form-card__title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.5rem;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--ink);
-  margin: 0 0 2rem;
-}
-
-.ct-form { display: flex; flex-direction: column; gap: 1.35rem; }
-.ct-field { display: flex; flex-direction: column; gap: 0.45rem; }
-
-.ct-field__label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.ct-optional {
-  font-weight: 400;
-  color: var(--ink-dim);
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.ct-field__input,
-.ct-field__textarea {
-  background: rgba(245,240,232,0.6);
-  border: 1px solid rgba(45,58,43,0.14);
-  border-radius: 3px;
-  padding: 0.8rem 1rem;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.84rem;
-  color: var(--ink);
-  outline: none;
-  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-  resize: none;
-}
-.ct-field__input::placeholder,
-.ct-field__textarea::placeholder { color: rgba(45,58,43,0.3); }
-.ct-field__input:focus,
-.ct-field__textarea:focus {
-  border-color: var(--terra);
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(192,110,82,0.1);
-}
-.ct-field--error .ct-field__input,
-.ct-field--error .ct-field__textarea {
-  border-color: #c0524a;
-  background: rgba(192,82,74,0.04);
-}
-
-.ct-field__err {
-  font-size: 0.7rem;
-  color: #c0524a;
-  padding-left: 0.2rem;
-}
-
-.ct-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: white;
-  background: var(--terra);
-  border: none;
-  border-radius: 3px;
-  padding: 1rem 2rem;
-  cursor: pointer;
-  margin-top: 0.5rem;
-  transition: background 0.25s ease, gap 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
-  box-shadow: 0 4px 14px rgba(192,110,82,0.3);
-}
-.ct-btn:hover:not(:disabled) {
-  background: #a85a41;
-  gap: 1rem;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(192,110,82,0.35);
-}
-.ct-btn:disabled { opacity: 0.7; cursor: not-allowed; }
-
-.ct-btn--outline {
-  background: transparent;
-  color: var(--terra);
-  border: 1px solid rgba(192,110,82,0.4);
-  box-shadow: none;
-  margin-top: 1rem;
-}
-.ct-btn--outline:hover {
-  background: var(--terra);
-  color: white;
-  transform: none;
-}
-
-.ct-spinner {
-  display: inline-block;
-  width: 18px; height: 18px;
-  border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.ct-success,
-.ct-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 2rem 1rem;
-  gap: 0.75rem;
-}
-
-.ct-success__icon {
-  width: 56px; height: 56px;
-  border-radius: 50%;
-  background: rgba(192,110,82,0.1);
-  border: 1.5px solid rgba(192,110,82,0.3);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--terra);
-  margin-bottom: 0.5rem;
-}
-
-.ct-success h4 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.4rem;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--ink);
-  margin: 0;
-}
-.ct-success p, .ct-error p {
-  font-size: 0.83rem;
-  color: var(--ink-dim);
-  line-height: 1.7;
-  margin: 0;
-}
-
 @media (max-width: 900px) {
   .ct-body__grid {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
   .ct-info  { transform: translateY(24px); transition-property: opacity, transform; }
-  .ct-form-wrap { transform: translateY(24px); transition-delay: 0.15s; }
-  .ct-info.visible, .ct-form-wrap.visible { transform: translateY(0); }
+  .ct-info.visible { transform: translateY(0); }
 }
 
 @media (max-width: 640px) {
   .ct-hero__content { padding: 0 1.5rem 4rem; }
   .ct-body { padding: 4rem 1.25rem 5rem; }
-  .ct-form-card { padding: 2rem 1.4rem 2.2rem; transform: rotate(0); }
   .ct-map-card { transform: rotate(0); }
   .ct-hero__title { font-size: clamp(2.5rem, 13vw, 3.5rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ct-hero, .ct-hero__img, .ct-hero__content,
-  .ct-info, .ct-form-wrap, .ct-data__item, .ct-map-card {
+  .ct-info, .ct-map-card {
     transition: opacity 0.3s ease !important;
     transform: none !important;
     animation: none !important;

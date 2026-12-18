@@ -16,6 +16,19 @@ import { onMounted, ref } from 'vue'
 import { useProductStore } from '~/stores/product'
 import type { Product, Category } from '~/types/product'
 
+useHead({
+  title: 'Ropa Americana y Vintage en Villarrica | Oliver Vintage',
+  meta: [
+    { name: 'description', content: 'Tienda de ropa americana, vintage y moda circular en Villarrica. Chaquetas, cortavientos, mezclilla y ropa de nieve. Visítanos en Pedro Montt 635.' },
+    { property: 'og:title', content: 'Ropa Americana y Vintage en Villarrica | Oliver Vintage' },
+    { property: 'og:description', content: 'Ropa americana, vintage y moda circular seleccionada a mano en Villarrica. Visítanos en Pedro Montt 635.' },
+    { property: 'og:url', content: 'https://www.olivervintage.cl/' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://www.olivervintage.cl/' }
+  ]
+})
+
 const productStore = useProductStore()
 const loading = ref(true)
 

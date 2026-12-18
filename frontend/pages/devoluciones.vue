@@ -154,7 +154,7 @@
           </div>
 
           <NuxtLink to="/contacto" class="dv-cta" :class="{ visible: inView }">
-            ¿Dudas antes de comprar? Escríbenos
+            ¿Dudas antes de comprar? Visítanos
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M2 7h10M8 3l4 4-4 4"/>
             </svg>
@@ -194,14 +194,22 @@ const reasons = [
 
 const wedo = [
   'Describimos cada prenda con medidas reales y estado detallado',
-  'Respondemos todas tus dudas antes de confirmar la compra',
+  'Resolvemos tus dudas en la tienda antes de que compres',
   'Puedes visitarnos y probarte las prendas en tienda',
   'Si hay un error de nuestra parte, lo resolvemos directamente'
 ]
 
 useHead({
-  title: 'Devoluciones — Oliver Vintage',
-  meta: [{ name: 'description', content: 'Política de devoluciones de Oliver Vintage. Ropa americana y vintage en Villarrica, Chile.' }]
+  title: 'Política de devoluciones — Oliver Vintage | Villarrica',
+  meta: [
+    { name: 'description', content: 'Política de cambios y devoluciones de Oliver Vintage, tienda de ropa americana y vintage en Pedro Montt 635, Villarrica.' },
+    { property: 'og:title', content: 'Política de devoluciones — Oliver Vintage' },
+    { property: 'og:description', content: 'Política de cambios y devoluciones de Oliver Vintage, ropa americana y vintage en Villarrica.' },
+    { property: 'og:url', content: 'https://www.olivervintage.cl/devoluciones' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://www.olivervintage.cl/devoluciones' }
+  ]
 })
 </script>
 

@@ -5,7 +5,6 @@
     <main>
       <NuxtPage />
     </main>
-    <Footer />
   </div>
 </template>
 
@@ -19,15 +18,18 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'ClothingStore',
+        '@id': 'https://www.olivervintage.cl/#store',
         name: 'Oliver Vintage',
-        description: 'Tienda de moda circular y ropa americana en Villarrica, Chile.',
+        description: 'Tienda de ropa americana, ropa vintage y moda circular en Villarrica, La Araucanía, Chile.',
         url: 'https://www.olivervintage.cl',
-        email: 'olivervintagecl@gmail.com',
+        image: 'https://www.olivervintage.cl/images/og-image.jpg',
+        logo: 'https://www.olivervintage.cl/favicon.png',
+        hasMap: 'https://www.google.com/maps/place/Oliver+Vintage/@-39.2837022,-72.2277588,21z',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Pedro Montt 635',
           addressLocality: 'Villarrica',
-          addressRegion: 'La Araucania',
+          addressRegion: 'La Araucanía',
           addressCountry: 'CL'
         },
         geo: {

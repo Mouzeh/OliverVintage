@@ -97,7 +97,7 @@ export default defineNuxtConfig({
         'Content-Security-Policy': [
           "default-src 'self'",
           "script-src 'self' 'unsafe-inline'",
-          "connect-src 'self' https://api.emailjs.com https://wp.olivervintage.cl",
+          "connect-src 'self' https://wp.olivervintage.cl",
           "img-src 'self' data: https: https://wp.olivervintage.cl",
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
           "font-src 'self' https://fonts.gstatic.com"
@@ -111,19 +111,22 @@ export default defineNuxtConfig({
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
       title: 'Oliver Vintage - Moda Circular & Ropa Americana | Villarrica',
-      htmlAttrs: { lang: 'es' },
+      htmlAttrs: { lang: 'es-CL' },
       meta: [
         { name: 'description', content: 'Tienda de moda circular y ropa americana en Villarrica, Chile. Descubre prendas únicas, sostenibles y con estilo.' },
         { name: 'keywords', content: 'moda circular, ropa americana, vintage, Villarrica, segunda mano, sostenible' },
         { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'Oliver Vintage' },
+        { property: 'og:locale', content: 'es_CL' },
         { property: 'og:title', content: 'Oliver Vintage - Moda Circular & Ropa Americana | Villarrica' },
         { property: 'og:description', content: 'Tienda de moda circular y ropa americana en Villarrica, Chile. Descubre prendas únicas, sostenibles y con estilo.' },
         // ✅ og:url eliminado del global — cada página define el suyo
-        { property: 'og:image', content: 'https://www.olivervintage.cl/images/hero.png' },
+        { property: 'og:image', content: 'https://www.olivervintage.cl/images/og-image.jpg' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'Oliver Vintage, tienda de ropa americana en Villarrica' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'Oliver Vintage - Moda Circular & Ropa Americana' },
-        { name: 'twitter:description', content: 'Tienda de moda circular y ropa americana en Villarrica, Chile.' },
-        { name: 'twitter:image', content: 'https://www.olivervintage.cl/images/hero.png' },
+        { name: 'twitter:image', content: 'https://www.olivervintage.cl/images/og-image.jpg' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
       ],
       link: [

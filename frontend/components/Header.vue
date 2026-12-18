@@ -4,9 +4,9 @@
       <div class="flex items-center justify-between h-20">
         <!-- Logo -->
         <NuxtLink to="/" class="flex items-center gap-2">
-          <h1 class="font-display text-2xl font-bold text-vintage-forest">
+          <span class="font-display text-2xl font-bold text-vintage-forest">
             OLIVER VINTAGE
-          </h1>
+          </span>
         </NuxtLink>
 
         <!-- Desktop Navigation -->

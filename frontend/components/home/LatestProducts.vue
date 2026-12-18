@@ -1,7 +1,7 @@
 <template>
   <NuxtLink to="/contacto" class="banner group">
     <div class="banner-bg">
-      <img src="/images/recienllegado.jpeg" alt="Recién Llegados" />
+      <img src="/images/recienllegado.jpeg" alt="Ropa americana recién llegada a Oliver Vintage, Villarrica" loading="lazy" />
       <div class="banner-overlay"></div>
     </div>
 
@@ -13,7 +13,7 @@
             <path d="M2 7h10M8 3l4 4-4 4"/>
           </svg>
         </div>
-        Ver toda la colección
+        Ven a verla en tienda
       </div>
     </div>
   </NuxtLink>

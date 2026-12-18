@@ -5,7 +5,7 @@
     <div class="absolute inset-0">
       <NuxtImg 
   src="/images/hero.png" 
-  alt="Oliver Vintage Store"
+  alt="Vitrina de Oliver Vintage, tienda de ropa americana en Villarrica"
   class="w-full h-full object-cover opacity-60"
   preset="hero"
   loading="eager"
